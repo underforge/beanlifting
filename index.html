@@ -442,7 +442,7 @@ function vToday(){
   let h=head+`<div class="sess t${i.type}"><div><h3>${T[i.type][0]}</h3><p>${T[i.type][1]} · about ${est(list,i.dl)} min · ${esc(cfg().gymTime)} at ${esc(cfg().location)}</p></div>
   <div><div class="prog" aria-label="Sets done"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><p>${dn} of ${tot} sets${st==='done'?' · finished':st==='skipped'?' · skipped':''}</p></div></div>`;
   const pt=S.plan[k]&&S.plan[k].type;
-  if(i.doc.type&&pt&&!GYM(pt))h+=`<div class="added"><span>You added this workout to a ${pt==='R'?'run clinic':'rest'} day.</span><button class="btn sm" data-a="unadd">Remove workout</button></div>`;
+  if(i.doc.type&&!GYM(pt||'-'))h+=`<div class="added"><span>You added this workout to ${!pt?'a day before your plan starts':pt==='R'?'a run clinic day':'a rest day'}.</span><button class="btn sm" data-a="unadd">Remove workout</button></div>`;
   h+=calList(k);
   if(!list.length)return h+(S.ready.ex&&!Object.keys(S.ex).length?`<div class="restday"><h3>Your exercise library is empty</h3><p>Load the 39-exercise starter program to begin. You can change anything afterwards.</p><button class="btn pri" data-a="starter">Load starter program</button></div>`:`<div class="restday"><p>No exercises are set up for this session yet. Add some in <a href="#exercises">Exercises</a>.</p></div>`);
   const cf=cfg();
@@ -624,7 +624,7 @@ $('#main').addEventListener('click',e=>{
     case 'rmset':edit(s=>{if(s.length>1)s.pop()});break;
     case 'unadd':{const d=S.days[k]||{};const n=Object.values(d.sets||{}).flat().filter(x=>x.d).length;
       if(n&&!confirm('Remove this workout and the '+n+' set'+(n>1?'s':'')+' you logged? '+(d.status==='done'?'Weight and rep goals already raised by Finish stay as they are.':'')))break;
-      mutate(k,x=>{for(const f of['type','sets','status','finishedAt','ptype','pmin'])delete x[f]});toast('Workout removed. Back to a '+(S.plan[k].type==='R'?'run clinic':'rest')+' day.');break}
+      mutate(k,x=>{for(const f of['type','sets','status','finishedAt','ptype','pmin'])delete x[f]});toast('Workout removed.');break}
     case 'settype':mutate(k,d=>{if(b.dataset.t)d.type=b.dataset.t;else delete d.type});break;
     case 'skip':mutate(k,d=>{d.status='skipped'});break;
     case 'reopen':mutate(k,d=>{delete d.status;delete d.finishedAt});break;
