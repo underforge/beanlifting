@@ -94,6 +94,8 @@ section+section{margin-top:34px}
 .calls{background:var(--pan);border-radius:12px;padding:10px 14px;margin-bottom:16px}
 .calls p{margin:2px 0}
 .actions{margin-top:18px}
+.added{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--pan);border:2px dashed var(--line,#888);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.added span{flex:1 1 220px}
 .restday{background:var(--pan);border-radius:14px;padding:22px}
 /* rest timer */
 #timer{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 24px;font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:700;display:none;border:0;z-index:9;min-height:56px}
@@ -439,6 +441,8 @@ function vToday(){
   const st=i.doc.status;
   let h=head+`<div class="sess t${i.type}"><div><h3>${T[i.type][0]}</h3><p>${T[i.type][1]} · about ${est(list,i.dl)} min · ${esc(cfg().gymTime)} at ${esc(cfg().location)}</p></div>
   <div><div class="prog" aria-label="Sets done"><i style="width:${tot?Math.round(dn/tot*100):0}%"></i></div><p>${dn} of ${tot} sets${st==='done'?' · finished':st==='skipped'?' · skipped':''}</p></div></div>`;
+  const pt=S.plan[k]&&S.plan[k].type;
+  if(i.doc.type&&pt&&!GYM(pt))h+=`<div class="added"><span>You added this workout to a ${pt==='R'?'run clinic':'rest'} day.</span><button class="btn sm" data-a="unadd">Remove workout</button></div>`;
   h+=calList(k);
   if(!list.length)return h+(S.ready.ex&&!Object.keys(S.ex).length?`<div class="restday"><h3>Your exercise library is empty</h3><p>Load the 39-exercise starter program to begin. You can change anything afterwards.</p><button class="btn pri" data-a="starter">Load starter program</button></div>`:`<div class="restday"><p>No exercises are set up for this session yet. Add some in <a href="#exercises">Exercises</a>.</p></div>`);
   const cf=cfg();
@@ -618,6 +622,9 @@ $('#main').addEventListener('click',e=>{
     case 'expand':{S.expand=b.dataset.x;render();if(S.expand){const c=document.querySelector('.ex[data-ex="'+CSS.escape(S.expand)+'"]');if(c)c.scrollIntoView({block:'start'})}break}
     case 'addset':edit(s=>{const l=s[s.length-1];s.push({r:l.r,w:l.w,d:false})});break;
     case 'rmset':edit(s=>{if(s.length>1)s.pop()});break;
+    case 'unadd':{const d=S.days[k]||{};const n=Object.values(d.sets||{}).flat().filter(x=>x.d).length;
+      if(n&&!confirm('Remove this workout and the '+n+' set'+(n>1?'s':'')+' you logged? '+(d.status==='done'?'Weight and rep goals already raised by Finish stay as they are.':'')))break;
+      mutate(k,x=>{for(const f of['type','sets','status','finishedAt','ptype','pmin'])delete x[f]});toast('Workout removed. Back to a '+(S.plan[k].type==='R'?'run clinic':'rest')+' day.');break}
     case 'settype':mutate(k,d=>{if(b.dataset.t)d.type=b.dataset.t;else delete d.type});break;
     case 'skip':mutate(k,d=>{d.status='skipped'});break;
     case 'reopen':mutate(k,d=>{delete d.status;delete d.finishedAt});break;
