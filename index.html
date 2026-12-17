@@ -7,13 +7,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<meta name="theme-color" content="#d62839">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BeanLifting">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141516);--ink:light-dark(#141414,#f1f1ef);--mut:light-dark(#5a5e65,#a9adb4);--pan:light-dark(#eef0f2,#1f2124);--pan2:light-dark(#e2e5e9,#2a2d31);--line:light-dark(#d6d9de,#34373c);--red:#d62839;--redt:light-dark(#b51e2e,#ff6b78);--A:#d62839;--B:#2f6fb0;--C:#d9730d;--D:#6b4fa0;--R:#178f8b;--ok:light-dark(#1d7a46,#4cc47f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -174,15 +174,92 @@ details.exr .body{padding:4px 14px 16px;display:grid;gap:12px}
  .set{padding:4px 0}.step button,.chk{height:48px}.step b{font-size:19px}
  nav button{min-height:50px;font-size:16px;padding:0 7px}}
 </style>
+<style id="console-theme">
+/* Console theme: muted control-panel look. Layered over the base styles above. */
+:root,:root[data-theme]{color-scheme:dark;
+ --k1:#c98a5e;--k2:#d8b48e;--k3:#9b90c4;--k4:#7f9dca;--k5:#c4828f;--k6:#bba46c;--k7:#80aaa3;
+ --bg:#000;--ink:#efe5d8;--mut:#a69c90;--pan:#101015;--pan2:#1d1d25;--pan3:#14141c;--line:#2d2d37;
+ --red:var(--k1);--redt:#e2a57c;--ok:#8fbf96;
+ --A:var(--k1);--B:var(--k4);--C:var(--k6);--D:var(--k3);--R:var(--k7);
+ --eqk:#d9ccb9;--eqm:#6f6b78}
+body{background:#000}
+h1,h2,h3,h4,nav button,.btn,#timer,.figs b,.step b,.chip,.tog button,.drow b{font-family:Antonio,"Barlow Condensed",sans-serif;letter-spacing:.03em}
+h1,h2,h3,h4,nav button,.btn,.chip,.tog button{text-transform:uppercase}
+h2{color:var(--k2);font-weight:600}
+.dayhead h2{color:var(--ink)}
+/* header: elbow + segmented bar */
+#top{background:#000;color:var(--ink);padding-bottom:6px}
+#top .wrap.lc{display:block;padding:0 0 12px 92px;border-radius:0 0 10px 58px;
+ background:linear-gradient(to right,var(--k1) 0 62%,#000 62% calc(62% + 6px),var(--k5) calc(62% + 6px) 83%,#000 83% calc(83% + 6px),var(--k3) calc(83% + 6px))}
+#top .wrap.lc>div{background:#000;border-radius:0 0 0 30px;padding:6px 8px 12px 20px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+#top h1{color:var(--k2);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1}
+#sub{color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:14px;opacity:1}
+#banner{background:var(--k6);color:#000;border-radius:99px;padding:8px 18px}
+/* nav: pill buttons */
+nav{background:#000;padding:6px 0}
+nav .wrap{gap:6px}
+nav button{flex:1 0 auto;background:var(--k2);color:#000;border:0;border-radius:99px;min-height:46px;font-size:20px;font-weight:600;padding:0 18px}
+nav button:nth-child(2){background:var(--k4)}nav button:nth-child(3){background:var(--k3)}nav button:nth-child(4){background:var(--k6)}nav button:nth-child(5){background:var(--k5)}
+nav button[aria-current=page]{background:var(--k1);box-shadow:inset 0 0 0 3px #000,0 0 0 2px var(--k1)}
+/* controls */
+.btn{border:0;border-radius:99px;background:var(--k2);color:#000;font-weight:600;padding:0 20px}
+.btn.sm{padding:0 14px}
+.btn.pri{background:var(--k1);color:#000}
+.btn:disabled{opacity:.45}
+a.btn{color:#000}
+.daynav .btn{background:var(--k4)}
+.tog button{border:0;border-radius:99px;background:var(--pan2);color:var(--ink)}
+.tog button[aria-pressed=true]{background:var(--k4);color:#000}
+input,select{background:#000;border-color:var(--line);border-radius:12px}
+label{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+.warn{border-left-color:var(--k1);border-radius:0 12px 12px 0}
+.chip,.sess,.c.tA,.c.tB,.c.tC,.c.tD,.c.tR,.phases div,.bar .tr em{color:#000}
+/* session band: rounded left end like a panel header */
+.sess{border-radius:40px 14px 14px 40px;padding:14px 22px 14px 28px}
+.sess p{opacity:.85}
+.prog{background:rgba(0,0,0,.25)}.prog i{background:#000}
+/* exercise cards: framed panels with a coloured rail */
+.ex{--rail:var(--k2);background:var(--pan);border-left:14px solid var(--rail);border-top:5px solid var(--rail);border-radius:30px 12px 12px 14px}
+.cards .ex:nth-child(even){--rail:var(--k3);background:var(--pan3)}
+.cards .ex:nth-child(3n){--rail:var(--k4)}
+.ex h3{color:var(--rail);font-weight:600}
+.eq{background:#000}
+.step{background:#000;border:2px solid var(--line)}
+.step button{background:var(--pan2);color:var(--k2)}
+.chk{background:#000;border-color:var(--k2);color:var(--k2)}
+.set.done .chk{background:var(--ok);border-color:var(--ok);color:#000}
+.feel.cal{background:#22180f;border-left:6px solid var(--k1);border-radius:0 12px 12px 0}
+.drow{background:var(--pan);border-left:8px solid var(--ok);border-radius:0 99px 99px 0}
+.drow i{color:var(--k2)}
+.added{border:0;border-left:8px solid var(--k5);border-radius:0 14px 14px 0}
+.restday,.calls,.box,.ph,.dpanel,.eqc,details.exr{border-left:8px solid var(--k4);border-radius:0 14px 14px 0}
+#timer{background:var(--k2);color:#000;font-weight:600;white-space:nowrap}
+#timer.go{background:var(--ok);color:#000}
+#toast{background:var(--k2);color:#000}
+/* plan + progress */
+.c.now{outline-color:var(--ink)}.c.sel{outline-color:var(--k1)}
+.figs{border-top:6px solid var(--k1);border-radius:3px}
+.figs b.acc{color:var(--k1)}
+.bar .tr i{background:var(--k4)}.bar .tr i.arm{background:var(--k1)}
+@media(max-width:600px){
+ #top .wrap.lc{padding:0 0 10px 54px;border-radius:0 0 8px 40px}
+ #top .wrap.lc>div{border-radius:0 0 0 22px;padding:4px 6px 10px 14px}
+ #top h1{font-size:32px}#sub{font-size:12px}
+ nav{padding:5px 0}nav .wrap{gap:4px;flex-wrap:wrap;overflow:visible}
+ nav button{min-height:42px;font-size:16px;letter-spacing:.01em;padding:0 8px}
+ .ex{border-left-width:10px;border-top-width:4px;border-radius:22px 10px 10px 12px}
+ .sess{border-radius:30px 12px 12px 30px;padding:12px 16px 12px 22px}
+ .feel .btn.sm{letter-spacing:0;text-transform:none;font-size:16px;padding:0 4px}
+}
+</style>
 </head>
 <body>
 <header id="top" class="pad">
-  <div class="wrap">
+  <div class="wrap lc">
     <div>
       <h1>BeanLifting</h1>
       <div id="sub">Your 12-month training plan</div>
     </div>
-    <div id="clock"><b id="time">--:--</b><span id="who"></span></div>
   </div>
   <div class="wrap"><div id="banner" role="status"></div></div>
 </header>
@@ -407,8 +484,7 @@ function beep(test){if(!test&&cfg().beep===false)return;try{audioOn();if(actx&&a
 
 /* ---------- header ---------- */
 function hdr(){
-  const now=new Date();$('#time').textContent=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-  $('#who').textContent=(S.name?'Hi, '+S.name+' · ':'')+nice(today());
+  const now=new Date();
   const i=info(today()),c=cfg();
   $('#sub').textContent=S.plan[today()]?i.ph.name+' phase · week '+(i.wk+1)+' of 52 · '+i.ph.minutes+' min days':'Your 12-month training plan';
   const b=$('#banner');let msg='';
