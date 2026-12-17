@@ -276,12 +276,13 @@ label{color:var(--k4);font-size:14px;font-weight:500}
  .sess{border-radius:34px 0 0 34px;padding:12px 16px 12px 24px}
  .feel .btn.sm{letter-spacing:0;text-transform:none;font-size:16px;padding:0 4px;justify-content:center}
  .ex{border-left:0;border-top-width:6px;border-radius:18px 18px 0 0;padding:10px 0 8px}
- .set{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:8px}
- .step{gap:3px}
- .step button,.step button:first-child,.step button:last-child{width:40px;height:50px;flex:none;border-radius:99px;font-size:24px}
- .step div{min-width:0;overflow:hidden}
- .step b{font-size:22px}.step small{font-size:11px}
- .chk{height:50px}
+ .set{grid-template-columns:minmax(0,1fr) 68px;gap:6px 10px;padding:8px 0}
+ .set>.step{grid-column:1}
+ .set>.chk{grid-column:2;grid-row:1/span 2;height:auto;min-height:100px;border-radius:0 40px 40px 0}
+ .step{gap:6px}
+ .step button,.step button:first-child,.step button:last-child{width:56px;height:46px;flex:none;border-radius:99px;font-size:26px}
+ .step div{min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px;white-space:nowrap}
+ .step b{font-size:24px;display:inline}.step small{font-size:15px}
 }
 </style>
 </head>
