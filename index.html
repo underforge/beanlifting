@@ -248,7 +248,7 @@ const eqSvg=k=>`<svg viewBox="0 0 160 100" aria-hidden="true">${(EQ[k]||EQ.dumbb
 const CAL='Google Calendar';
 const DEF={startDate:'2026-12-16',endDate:'2027-12-15',gymTime:'06:00',location:'the gym',runDays:[2,4,6],deloadEvery:6,bodyweight:177,goalWeight:170,
   phases:[{name:'Foundation',from:'2026-12-16',minutes:60,days:[0,1,3,5]},{name:'Build',from:'2027-03-20',minutes:120,days:[0,1,2,3,5]},{name:'Peak',from:'2027-07-01',minutes:120,days:[0,1,2,3,5]},{name:'Sustain',from:'2027-10-01',minutes:90,days:[0,1,3,5]}],
-  cal:{on:false,remind:30,syncedAt:0},showPics:true,showHow:true};
+  cal:{on:false,remind:30,syncedAt:0},showPics:true,showHow:true,beep:true};
 const PHC=['#d62839','#2f6fb0','#6b4fa0','#178f8b','#d9730d','#555b63'];
 
 const S={set:null,ex:{},days:{},wi:{},ready:{set:0,ex:0,days:0,wi:0},sel:today(),view:'today',ev:{},evAt:0,evErr:'',owner:true,name:'',db:null,mcp:null,plan:{},syncing:false,calNote:'',dbErr:'',day:today(),del:'',wake:null,auth:'checking',email:'',siNote:''};
@@ -394,11 +394,16 @@ function saveEx(e){S.ex[e.id]=e;if(S.db)save('app/data/ex/'+e.id,e)}
 /* ---------- ui helpers ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4200)}
 let timer=null,ti;
-function startRest(sec,name){if(!sec)return;timer={end:Date.now()+sec*1000,name};tick();clearInterval(ti);ti=setInterval(tick,500)}
+function startRest(sec,name){if(!sec)return;if(cfg().beep!==false)audioOn();timer={end:Date.now()+sec*1000,name};tick();clearInterval(ti);ti=setInterval(tick,500)}
 function tick(){const b=$('#timer');if(!timer){b.className='';return}const left=Math.ceil((timer.end-Date.now())/1000);
   if(left<=0){b.className='on go';b.textContent='Rest done. Next set';if(!timer.beeped){timer.beeped=1;beep()}if(left<-20){timer=null;b.className='';clearInterval(ti)}return}
-  b.className='on';b.textContent='Rest '+Math.floor(left/60)+':'+pad(left%60)}
-let actx;function beep(){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.35)}catch(e){}}
+  b.className='on';b.textContent='Rest '+Math.floor(left/60)+':'+pad(left%60)+(cfg().beep===false?'':' 🔔')}
+let actx;function audioOn(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running')actx.resume();
+  if(!actx._unlocked){const b=actx.createBuffer(1,1,22050),src=actx.createBufferSource();src.buffer=b;src.connect(actx.destination);src.start(0);actx._unlocked=1}}catch(e){}}
+function chime(){if(!actx)return;const t0=actx.currentTime+.05;
+  [[659.25,0],[880,.18],[1318.5,.36]].forEach(([fq,at])=>{for(const[mult,vol]of[[1,.22],[2,.05]]){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=fq*mult;
+    g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(vol,t0+at+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+at+1.1);o.connect(g).connect(actx.destination);o.start(t0+at);o.stop(t0+at+1.2)}})}
+function beep(test){if(!test&&cfg().beep===false)return;try{audioOn();if(actx&&actx.state!=='running')actx.resume().then(chime);else chime()}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}
 
 /* ---------- header ---------- */
 function hdr(){
@@ -446,7 +451,7 @@ function vToday(){
   h+=calList(k);
   if(!list.length)return h+(S.ready.ex&&!Object.keys(S.ex).length?`<div class="restday"><h3>Your exercise library is empty</h3><p>Load the 39-exercise starter program to begin. You can change anything afterwards.</p><button class="btn pri" data-a="starter">Load starter program</button></div>`:`<div class="restday"><p>No exercises are set up for this session yet. Add some in <a href="#exercises">Exercises</a>.</p></div>`);
   const cf=cfg();
-  h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="mut" style="margin:0;flex:1 1 320px">Warm-up: 5 minutes easy on the bike or rower, then arm circles and one light set of your first lift.</p><div class="row"><button class="btn sm" data-a="tog" data-f="showPics">${cf.showPics?'Hide':'Show'} pictures</button><button class="btn sm" data-a="tog" data-f="showHow">${cf.showHow?'Hide':'Show'} how-to</button><a class="btn sm" href="${esc(gcalLink(i))}" target="_blank" rel="noopener">Add to Google Calendar</a></div></div><div class="cards">`;
+  h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="mut" style="margin:0;flex:1 1 320px">Warm-up: 5 minutes easy on the bike or rower, then arm circles and one light set of your first lift.</p><div class="row"><button class="btn sm" data-a="tog" data-f="showPics">${cf.showPics?'Hide':'Show'} pictures</button><button class="btn sm" data-a="tog" data-f="showHow">${cf.showHow?'Hide':'Show'} how-to</button><button class="btn sm" data-a="tog" data-f="beep">${cf.beep===false?'Turn beep on':'Turn beep off'}</button><a class="btn sm" href="${esc(gcalLink(i))}" target="_blank" rel="noopener">Add to Google Calendar</a></div></div><div class="cards">`;
   const isDone=e=>{const x=setsFor(i,e);return x.length>0&&x.every(s=>s.d)};
   const open=list.filter(e=>!isDone(e)||S.expand===e.id),fin=list.filter(e=>isDone(e)&&S.expand!==e.id);
   if(!open.length)h+=`<div class="restday"><h3>Every station done</h3><p>Tap Finish workout below to save today and set your next goals.</p></div>`;
@@ -575,7 +580,7 @@ function vSetup(){
   <div class="fgrid"><label>Reminder before<select id="cal-remind" data-c="remind">${[10,15,30,45,60,90,120].map(v=>`<option value="${v}"${+c.cal.remind===v?' selected':''}>${v} min</option>`).join('')}</select></label></div>
   <div class="row"><button class="btn pri" data-a="ics" data-n="28">Download next 4 weeks</button><button class="btn" data-a="ics" data-n="14">Next 2 weeks</button></div>
   <p class="mut" style="margin:0">For a single day, use Add to Google Calendar on that day's workout.</p></div></section>
-  <section><h2>This screen</h2><div class="box"><div class="row"><button class="btn" data-a="tog" data-f="showPics">${c.showPics?'Hide':'Show'} equipment pictures</button><button class="btn" data-a="tog" data-f="showHow">${c.showHow?'Hide':'Show'} how-to lines</button></div><div class="row"><button class="btn" data-a="wake">${S.wake?'Screen stays on':'Keep screen on'}</button><span class="mut">On an iPad wall mount, also set Settings › Display › Auto-Lock to Never.</span></div>
+  <section><h2>This screen</h2><div class="box"><div class="row"><button class="btn" data-a="tog" data-f="showPics">${c.showPics?'Hide':'Show'} equipment pictures</button><button class="btn" data-a="tog" data-f="showHow">${c.showHow?'Hide':'Show'} how-to lines</button></div><div class="row"><button class="btn" data-a="tog" data-f="beep">${c.beep===false?'Turn rest beep on':'Turn rest beep off'}</button><button class="btn" data-a="testbeep">Play the beep</button><span class="mut">A rest timer starts each time you check off a set. Tap it to stop it early. Turn your phone's media volume up to hear the chime.</span></div><div class="row"><button class="btn" data-a="wake">${S.wake?'Screen stays on':'Keep screen on'}</button><span class="mut">On an iPad wall mount, also set Settings › Display › Auto-Lock to Never.</span></div>
   <div class="row"><span class="mut">Signed in as ${esc(S.email)}</span><button class="btn sm" data-a="signout">Sign out</button></div>
   <p class="mut" style="margin:0">To install: in your browser menu, choose Add to Home screen. It then opens full screen like an app.</p>
   ${S.set?'':'<p class="warn">These are the starting defaults and are not saved yet. Change anything to save them.</p>'}</div></section>`;
@@ -646,6 +651,7 @@ $('#main').addEventListener('click',e=>{
     case 'phdel':setCfg(s=>{const ps=phSorted(s);ps.splice(+b.dataset.p,1);s.phases=ps});break;
     case 'runday':setCfg(s=>{const d=+b.dataset.n;s.runDays=s.runDays.includes(d)?s.runDays.filter(x=>x!==d):[...s.runDays,d].sort()});break;
     case 'sync':syncCal(true);break;
+    case 'testbeep':beep(true);break;
     case 'tog':{const f=b.dataset.f;setCfg(s=>{s[f]=s[f]===false});break}
     case 'wake':wake();break;
     case 'signin':case 'signup':case 'magic':authAct(a);break;
