@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="BeanLifting">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141516);--ink:light-dark(#141414,#f1f1ef);--mut:light-dark(#5a5e65,#a9adb4);--pan:light-dark(#eef0f2,#1f2124);--pan2:light-dark(#e2e5e9,#2a2d31);--line:light-dark(#d6d9de,#34373c);--red:#d62839;--redt:light-dark(#b51e2e,#ff6b78);--A:#d62839;--B:#2f6fb0;--C:#d9730d;--D:#6b4fa0;--R:#178f8b;--ok:light-dark(#1d7a46,#4cc47f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -175,81 +175,105 @@ details.exr .body{padding:4px 14px 16px;display:grid;gap:12px}
  nav button{min-height:50px;font-size:16px;padding:0 7px}}
 </style>
 <style id="console-theme">
-/* Console theme: muted control-panel look. Layered over the base styles above. */
+/* Console theme: classic control-panel colours and shapes. Layered over the base styles above. */
 :root,:root[data-theme]{color-scheme:dark;
- --k1:#c98a5e;--k2:#d8b48e;--k3:#9b90c4;--k4:#7f9dca;--k5:#c4828f;--k6:#bba46c;--k7:#80aaa3;
- --bg:#000;--ink:#efe5d8;--mut:#a69c90;--pan:#101015;--pan2:#1d1d25;--pan3:#14141c;--line:#2d2d37;
- --red:var(--k1);--redt:#e2a57c;--ok:#8fbf96;
+ --k1:#ff9900;--k2:#ffcc99;--k3:#cc99cc;--k4:#9999ff;--k5:#cc6666;--k6:#ffcc66;--k7:#99ccff;--k8:#ff9966;
+ --bg:#000;--ink:#ffe2c2;--mut:#d6a77a;--pan:#000;--pan2:#000;--pan3:#000;--line:#3a2c20;
+ --red:var(--k1);--redt:var(--k1);--ok:var(--k7);
  --A:var(--k1);--B:var(--k4);--C:var(--k6);--D:var(--k3);--R:var(--k7);
- --eqk:#d9ccb9;--eqm:#6f6b78}
-body{background:#000}
-h1,h2,h3,h4,nav button,.btn,#timer,.figs b,.step b,.chip,.tog button,.drow b{font-family:Antonio,"Barlow Condensed",sans-serif;letter-spacing:.03em}
-h1,h2,h3,h4,nav button,.btn,.chip,.tog button{text-transform:uppercase}
-h2{color:var(--k2);font-weight:600}
-.dayhead h2{color:var(--ink)}
-/* header: elbow + segmented bar */
-#top{background:#000;color:var(--ink);padding-bottom:6px}
-#top .wrap.lc{display:block;padding:0 0 12px 92px;border-radius:0 0 10px 58px;
- background:linear-gradient(to right,var(--k1) 0 62%,#000 62% calc(62% + 6px),var(--k5) calc(62% + 6px) 83%,#000 83% calc(83% + 6px),var(--k3) calc(83% + 6px))}
-#top .wrap.lc>div{background:#000;border-radius:0 0 0 30px;padding:6px 8px 12px 20px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
-#top h1{color:var(--k2);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1}
-#sub{color:var(--mut);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:14px;opacity:1}
-#banner{background:var(--k6);color:#000;border-radius:99px;padding:8px 18px}
-/* nav: pill buttons */
+ --eqk:#ffcc99;--eqm:#9999ff}
+body{background:#000;color:var(--ink)}
+h1,h2,h3,h4,nav button,.btn,#timer,.figs b,.step b,.chip,.tog button,.drow b,label,#sub{font-family:Antonio,"Barlow Condensed",sans-serif}
+h1,h2,h3,h4,nav button,.btn,.chip,.tog button,label,#sub{text-transform:uppercase;letter-spacing:.04em}
+h2{color:var(--k1);font-weight:600}
+h3,h4{color:var(--k6)}
+.dayhead h2{color:var(--k1)}
+.mut{color:var(--mut)}
+/* header: top elbow sweeping into a segmented bar */
+#top{background:#000;color:var(--ink);padding-bottom:4px}
+#top .wrap.lc{display:block;position:relative;padding:0 0 16px 110px;border-radius:0 0 18px 70px;
+ background:linear-gradient(to right,var(--k1) 0 38%,#000 38% calc(38% + 6px),var(--k5) calc(38% + 6px) 52%,#000 52% calc(52% + 6px),var(--k2) calc(52% + 6px) 79%,#000 79% calc(79% + 6px),var(--k4) calc(79% + 6px))}
+#top .wrap.lc>div{background:#000;border-radius:0 0 0 38px;padding:8px 8px 14px 24px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2px 16px;min-height:86px}
+#top .wrap.lc::after{content:"01-1216";position:absolute;left:10px;bottom:22px;font:600 14px Antonio,"Barlow Condensed",sans-serif;color:#000;letter-spacing:.06em}
+#top h1{color:var(--k1);font-weight:600;font-size:clamp(38px,5.6vw,60px);line-height:.95;letter-spacing:.05em;order:2;text-align:right;margin-left:auto}
+#sub{color:var(--k4);font-weight:500;font-size:15px;opacity:1;order:1;align-self:flex-end}
+#banner{background:var(--k6);color:#000;border-radius:0 99px 99px 0;padding:8px 18px;font-family:Antonio,"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;border-left:16px solid var(--k1)}
+/* nav: panel buttons, text set low and to the right */
 nav{background:#000;padding:6px 0}
-nav .wrap{gap:6px}
-nav button{flex:1 0 auto;background:var(--k2);color:#000;border:0;border-radius:99px;min-height:46px;font-size:20px;font-weight:600;padding:0 18px}
-nav button:nth-child(2){background:var(--k4)}nav button:nth-child(3){background:var(--k3)}nav button:nth-child(4){background:var(--k6)}nav button:nth-child(5){background:var(--k5)}
-nav button[aria-current=page]{background:var(--k1);box-shadow:inset 0 0 0 3px #000,0 0 0 2px var(--k1)}
+nav .wrap{gap:6px;flex-wrap:wrap;overflow:visible}
+nav button{flex:1 0 auto;background:var(--k3);color:#000;border:0;border-radius:0;min-height:52px;font-size:20px;font-weight:600;padding:0 14px 4px;display:flex;align-items:flex-end;justify-content:flex-end}
+nav button:first-child{border-radius:26px 0 0 26px}nav button:last-child{border-radius:0 26px 26px 0}
+nav button:nth-child(2){background:var(--k4)}nav button:nth-child(3){background:var(--k2)}nav button:nth-child(4){background:var(--k8)}nav button:nth-child(5){background:var(--k5)}
+nav button[aria-current=page]{background:var(--k1)}
 /* controls */
-.btn{border:0;border-radius:99px;background:var(--k2);color:#000;font-weight:600;padding:0 20px}
-.btn.sm{padding:0 14px}
+.btn{border:0;border-radius:99px;background:var(--k3);color:#000;font-weight:600;padding:0 20px;display:inline-flex;align-items:center;justify-content:flex-end}
+.btn.sm{padding:0 16px}
 .btn.pri{background:var(--k1);color:#000}
-.btn:disabled{opacity:.45}
-a.btn{color:#000}
-.daynav .btn{background:var(--k4)}
-.tog button{border:0;border-radius:99px;background:var(--pan2);color:var(--ink)}
-.tog button[aria-pressed=true]{background:var(--k4);color:#000}
-input,select{background:#000;border-color:var(--line);border-radius:12px}
-label{text-transform:uppercase;letter-spacing:.05em;font-size:13px}
-.warn{border-left-color:var(--k1);border-radius:0 12px 12px 0}
+.btn:disabled{opacity:.4}
+a.btn{color:#000;background:var(--k4)}
+.daynav .btn{background:var(--k4);justify-content:center}
+.tog button{border:0;border-radius:99px;background:#1a1426;color:var(--k3)}
+.tog button[aria-pressed=true]{background:var(--k3);color:#000}
+input,select{background:#000;color:var(--k2);border:2px solid var(--k4);border-radius:12px}
+label{color:var(--k4);font-size:14px;font-weight:500}
+.warn{background:#000;border-left:16px solid var(--k5);border-radius:0;color:var(--ink)}
 .chip,.sess,.c.tA,.c.tB,.c.tC,.c.tD,.c.tR,.phases div,.bar .tr em{color:#000}
-/* session band: rounded left end like a panel header */
-.sess{border-radius:40px 14px 14px 40px;padding:14px 22px 14px 28px}
+.chip{border-radius:0 99px 99px 0}
+/* session band: a framed bar with a rounded cap */
+.sess{border-radius:46px 0 0 46px;padding:14px 22px 14px 34px}
+.sess h3{color:#000}
 .sess p{opacity:.85}
-.prog{background:rgba(0,0,0,.25)}.prog i{background:#000}
-/* exercise cards: framed panels with a coloured rail */
-.ex{--rail:var(--k2);background:var(--pan);border-left:14px solid var(--rail);border-top:5px solid var(--rail);border-radius:30px 12px 12px 14px}
-.cards .ex:nth-child(even){--rail:var(--k3);background:var(--pan3)}
+.prog{background:rgba(0,0,0,.3);border-radius:0}.prog i{background:#000}
+/* exercise cards: elbow frame on black */
+.ex{--rail:var(--k1);background:#000;border-left:22px solid var(--rail);border-top:12px solid var(--rail);border-radius:44px 0 0 0;padding-left:16px}
+.cards .ex:nth-child(3n+2){--rail:var(--k3)}
 .cards .ex:nth-child(3n){--rail:var(--k4)}
-.ex h3{color:var(--rail);font-weight:600}
-.eq{background:#000}
-.step{background:#000;border:2px solid var(--line)}
-.step button{background:var(--pan2);color:var(--k2)}
-.chk{background:#000;border-color:var(--k2);color:var(--k2)}
+.ex h3{color:var(--rail);font-weight:600;font-size:28px}
+.ex .tgt{color:var(--mut)}.ex .tgt b{color:var(--ink)}
+.eq{background:#000;border:2px solid #2a2140;border-radius:0 18px 18px 0}
+.set{border-top:2px solid #241a12}
+.step{background:#000;border:0;gap:4px}
+.step button{background:var(--k3);color:#000;border-radius:99px;width:42px}
+.step button:first-child{border-radius:99px 6px 6px 99px}.step button:last-child{border-radius:6px 99px 99px 6px}
+.step b{color:var(--k2)}
+.chk{background:#000;border:3px solid var(--k1);color:var(--k1);border-radius:0 99px 99px 0}
 .set.done .chk{background:var(--ok);border-color:var(--ok);color:#000}
-.feel.cal{background:#22180f;border-left:6px solid var(--k1);border-radius:0 12px 12px 0}
-.drow{background:var(--pan);border-left:8px solid var(--ok);border-radius:0 99px 99px 0}
-.drow i{color:var(--k2)}
-.added{border:0;border-left:8px solid var(--k5);border-radius:0 14px 14px 0}
-.restday,.calls,.box,.ph,.dpanel,.eqc,details.exr{border-left:8px solid var(--k4);border-radius:0 14px 14px 0}
-#timer{background:var(--k2);color:#000;font-weight:600;white-space:nowrap}
-#timer.go{background:var(--ok);color:#000}
-#toast{background:var(--k2);color:#000}
+.set.done .step b{color:var(--ok)}
+.feel{color:var(--mut)}
+.feel.cal{background:#000;border-left:14px solid var(--k6);border-radius:0;color:var(--k6)}
+.feel.cal b{color:var(--k6)}
+.drow{background:#000;border:0;border-left:16px solid var(--ok);border-radius:0 99px 99px 0;outline:2px solid #12233a}
+.drow b{color:var(--k7)}.drow i{color:var(--k1)}
+.donel h3{color:var(--k7)}
+.added{background:#000;border:0;border-left:16px solid var(--k5);border-radius:0}
+.restday,.calls,.box,.ph,.dpanel,.eqc,details.exr{background:#000;border-left:16px solid var(--k4);border-radius:24px 0 0 0;border-top:8px solid var(--k4)}
+.restday h2,.restday h3{color:var(--k6)}
+#timer{background:var(--k1);color:#000;font-weight:600;white-space:nowrap;border-radius:99px}
+#timer.go{background:var(--k7);color:#000}
+.ex,.actions{scroll-margin-top:calc(var(--navh,58px) + 8px)}
+@media(max-width:600px){.ex{min-height:calc(100svh - var(--navh,58px) - 12px)}}
+#toast{background:var(--k2);color:#000;border-radius:0 18px 18px 0;border-left:14px solid var(--k1)}
 /* plan + progress */
-.c.now{outline-color:var(--ink)}.c.sel{outline-color:var(--k1)}
-.figs{border-top:6px solid var(--k1);border-radius:3px}
-.figs b.acc{color:var(--k1)}
-.bar .tr i{background:var(--k4)}.bar .tr i.arm{background:var(--k1)}
+.c{background:#111}
+.c.now{outline-color:var(--k2)}.c.sel{outline-color:var(--k1)}
+.phases{border-radius:26px 0 0 26px}
+.figs{border-top:10px solid var(--k1);border-radius:0 0 0 0}
+.figs b{color:var(--k2)}.figs b.acc{color:var(--k1)}
+.bar .tr{background:#111;border-radius:0}.bar .tr i{background:var(--k4);border-radius:0 99px 99px 0}.bar .tr i.arm{background:var(--k1)}
+@media(min-width:601px){nav button::before{content:"0" counter(n) "-";counter-increment:n;font-size:.7em;margin-right:6px;opacity:.7;align-self:flex-end;padding-bottom:3px}nav .wrap{counter-reset:n}}
 @media(max-width:600px){
- #top .wrap.lc{padding:0 0 10px 54px;border-radius:0 0 8px 40px}
- #top .wrap.lc>div{border-radius:0 0 0 22px;padding:4px 6px 10px 14px}
- #top h1{font-size:32px}#sub{font-size:12px}
+ #top .wrap.lc{padding:0 0 12px 60px;border-radius:0 0 12px 46px}
+ #top .wrap.lc::after{display:none}
+ #top .wrap.lc>div{border-radius:0 0 0 26px;padding:6px 6px 10px 14px;min-height:0}
+ #top h1{font-size:34px}#sub{font-size:12px}
  nav{padding:5px 0}nav .wrap{gap:4px;flex-wrap:wrap;overflow:visible}
- nav button{min-height:42px;font-size:16px;letter-spacing:.01em;padding:0 8px}
- .ex{border-left-width:10px;border-top-width:4px;border-radius:22px 10px 10px 12px}
- .sess{border-radius:30px 12px 12px 30px;padding:12px 16px 12px 22px}
- .feel .btn.sm{letter-spacing:0;text-transform:none;font-size:16px;padding:0 4px}
+ nav button{min-height:44px;font-size:16px;letter-spacing:.02em;padding:0 8px 3px}
+ nav button:first-child{border-radius:22px 0 0 22px}nav button:last-child{border-radius:0 22px 22px 0}
+ .ex{border-left-width:14px;border-top-width:8px;border-radius:30px 0 0 0;padding-left:10px}
+ .ex h3{font-size:24px}
+ .step button{width:34px}
+ .sess{border-radius:34px 0 0 34px;padding:12px 16px 12px 24px}
+ .feel .btn.sm{letter-spacing:0;text-transform:none;font-size:16px;padding:0 4px;justify-content:center}
 }
 </style>
 </head>
@@ -680,6 +704,7 @@ function go(v){if(!V[v])v='today';S.view=v;render()}
 /* ---------- events ---------- */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash==='#'+b.dataset.v)go(b.dataset.v);else location.hash=b.dataset.v;window.scrollTo(0,0)});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const navH=()=>document.documentElement.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');navH();addEventListener('resize',navH);document.fonts&&document.fonts.ready.then(navH);
 $('#timer').addEventListener('click',()=>{timer=null;tick();clearInterval(ti)});
 
 $('#main').addEventListener('click',e=>{
