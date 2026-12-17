@@ -212,6 +212,7 @@ nav button[aria-current=page]{background:var(--k1)}
 .btn:disabled{opacity:.4}
 a.btn{color:#000;background:var(--k4)}
 .daynav .btn{background:var(--k4);justify-content:center}
+.daynav [data-a=day]{padding:0;min-width:68px;min-height:54px;justify-content:center;align-items:center;color:#000}
 .tog button{border:0;border-radius:99px;background:#1a1426;color:var(--k3)}
 .tog button[aria-pressed=true]{background:var(--k3);color:#000}
 input,select{background:#000;color:var(--k2);border:2px solid var(--k4);border-radius:12px}
@@ -535,7 +536,7 @@ function calList(k){
 function vToday(){
   const k=S.sel,i=info(k),isT=k===today();
   const head=`<div class="dayhead"><div><h2>${isT?'Today':esc(nice(k))}</h2><div class="mut">${isT?esc(nice(k))+' · ':''}${S.plan[k]?esc(i.ph.name)+' phase · week '+(i.wk+1):'Outside the 12-month plan'}${i.dl?' · <b>Deload week</b>: lighter weights, one less set':''}</div></div>
-  <div class="daynav"><button class="btn" data-a="day" data-n="-1" aria-label="Previous day">‹</button>${isT?'':'<button class="btn" data-a="today">Today</button>'}<button class="btn" data-a="day" data-n="1" aria-label="Next day">›</button></div></div>`;
+  <div class="daynav"><button class="btn" data-a="day" data-n="-1" aria-label="Previous day"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${isT?'':'<button class="btn" data-a="today">Today</button>'}<button class="btn" data-a="day" data-n="1" aria-label="Next day"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>`;
   if(!GYM(i.type)){
     return head+calList(k)+`<div class="restday"><span class="chip t${i.type==='R'?'R':''}">${T[i.type][0]}</span><h2 style="margin:10px 0 6px">${i.type==='R'?'Run clinic day':'Rest day'}</h2>
     <p>${i.type==='R'?'Your run handles cardio and legs. If you have energy, 10 minutes of hip and upper-back mobility afterwards helps recovery.':'Recovery is where the strength gains happen. A walk or light mobility is plenty.'}</p>
